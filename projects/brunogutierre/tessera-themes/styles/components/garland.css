@@ -1,0 +1,34 @@
+/*
+ * `tt-garland`: the theme's string of lights, pennants or lanterns across a header or a hero.
+ * Pure decoration, so it obeys the decoration switches. It twinkles for 4 seconds and stops:
+ * under the 5 seconds after which WCAG 2.2.2 asks for a pause control.
+ */
+@layer tessera-themes.decor {
+  .tt-garland {
+    display: var(--tt-decor-display, block);
+    block-size: var(--tt-garland-size, 1.5rem);
+    background: var(--tt-decor-image, var(--_garland, none)) top left / auto 100% repeat-x;
+    pointer-events: none;
+    animation: tt-garland-twinkle 1s ease-in-out 4 alternate;
+    animation-play-state: var(--tt-play, running);
+  }
+
+  [data-tes-theme='christmas'] .tt-garland {
+    --_garland: url('../art/christmas/lights.svg');
+  }
+  [data-tes-theme='halloween'] .tt-garland {
+    --_garland: url('../art/halloween/bunting.svg');
+  }
+  [data-tes-theme='easter'] .tt-garland {
+    --_garland: url('../art/easter/bunting.svg');
+  }
+  [data-tes-theme='lunar-new-year'] .tt-garland {
+    --_garland: url('../art/lunar-new-year/lantern-string.svg');
+  }
+
+  @keyframes tt-garland-twinkle {
+    to {
+      filter: brightness(1.25) saturate(1.2);
+    }
+  }
+}

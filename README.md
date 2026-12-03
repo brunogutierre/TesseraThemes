@@ -51,6 +51,7 @@ Show how a design system is extended by a separate package: new themes registere
 - **Easter palette.** Pastel surfaces need strong actions to stay readable: a deep violet primary with a raspberry focus ring (pink in dark mode), mint success, a yolk-yellow warning, sky-blue info and a red danger kept apart from the festive pink; cream by day and a deep lilac night in dark mode. The roundest radii of the three themes, like an egg. Painted eggs, bunny ears, grass, daisies, tulips, carrots and pastel bunting follow the same shared sticker rule and placement rules, with `ttDecor="bunny"` and `ttDecor="basket"` card motifs. Easter moves every year, so the calendar marks only the selected day.
 - **Lunar New Year palette.** Lacquer red for actions with gold accents and a bronze-gold focus ring (gold in dark mode), jade success, a gold warning, teal info and a cool crimson danger kept apart from the vermilion actions, as in Christmas; rice-paper cream by day and dark red lacquer in dark mode. Lanterns, knots, coins, ingots, red envelopes, firecrackers, fireworks, plum blossoms, cloud curls and lantern strings follow the shared sticker and placement rules, with `ttDecor="dragon"`, `ttDecor="lion"` and `ttDecor="envelope"` card motifs. The festival moves every year, so the calendar marks only the selected day. The art brief adds cultural care: no characters, nothing in fours, no mourning motifs.
 - **Icons are background images named by a typed map.** The icons are two-tone illustrations, so they cannot follow `currentColor` the way Tessera's line icons do; a background image keeps the drawing a plain file that final art replaces in place. Names are `<theme>:<icon>` because each theme brings its own set and future themes may reuse a word. Unlike decoration, icons can carry meaning, so they stay visible in forced colors and print (the decoration contract exempts the `tessera-themes.components` layer).
+- **Motion stays inside WCAG 2.2.2.** Moving content that starts by itself and lasts more than 5 seconds needs a pause control. The garland twinkles for 4 seconds, so it needs none; the ambient runs on, so it takes a `running` input instead of hiding a toggle of its own, and the app puts the control where its settings live. Particle positions are computed from their index, not `Math.random()`, so server and client render the same markup.
 - **Art as files, briefed for an illustrator.** Each sticker and tile is an SVG in `styles/art/<theme>/`, referenced by path from the CSS (app bundlers copy or inline it). Final art replaces a file in place, with no code change; [`docs/art/christmas.md`](docs/art/christmas.md), [`docs/art/halloween.md`](docs/art/halloween.md), [`docs/art/easter.md`](docs/art/easter.md) and [`docs/art/lunar-new-year.md`](docs/art/lunar-new-year.md) specify every file (viewBox, display size, use, palette, outline). Christmas includes 20 decorative SVGs and 14 festive icons; Halloween includes 17 decorative SVGs and 14 festive icons; Easter includes 18 decorative SVGs and 14 festive icons; Lunar New Year includes 17 decorative SVGs and 14 festive icons. The local [Christmas](docs/art/christmas-preview.html), [Halloween](docs/art/halloween-preview.html), [Easter](docs/art/easter-preview.html) and [Lunar New Year](docs/art/lunar-new-year-preview.html) art galleries preview them on light and dark backgrounds.
 - **Own prefix (`tt`).** Components, directives, CSS variables and attributes use `tt`; themes still register under Tessera's `data-tes-theme`, so one switch drives both.
 
@@ -90,6 +91,16 @@ Mark an offer with `tt-seal`, a round badge or an outlined stamp. Its label is r
 ```html
 <tt-seal>-20%</tt-seal> <tt-seal shape="stamp" icon="christmas:gift">Gift ready</tt-seal>
 ```
+
+Dress a header or a hero with the theme's garland (lights, pennants or lanterns), and let particles drift over a page or a section (snow, bats, daisies or plum blossoms):
+
+```html
+<header><tt-garland /> …</header>
+<tt-ambient [running]="animations()" />
+<section style="position: relative"><tt-ambient contained density="low" /> …</section>
+```
+
+Both are decoration: hidden from assistive technology, in forced colors and in print, and still under reduced motion. The garland twinkles for 4 seconds and stops. The ambient keeps moving, so WCAG 2.2.2 asks for a pause control: bind `running` to a switch the user can reach.
 
 ## Development
 

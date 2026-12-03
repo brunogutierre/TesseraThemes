@@ -12,6 +12,8 @@
 @import './themes/lunar-new-year.css';
 @import './components/icon.css';
 @import './components/seal.css';
+@import './components/garland.css';
+@import './components/ambient.css';
 @import './decor/switches.css';
 @import './decor/christmas.css';
 @import './decor/halloween.css';
