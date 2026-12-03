@@ -20,7 +20,9 @@
     "check:package": "npm run build && publint dist/brunogutierre/tessera-themes && cd dist/brunogutierre/tessera-themes && attw --pack . --profile esm-only && npm pack --dry-run",
     "storybook": "ng run @brunogutierre/tessera-themes:storybook",
     "build-storybook": "ng run @brunogutierre/tessera-themes:build-storybook",
-    "test:stories": "node scripts/test-stories.mjs"
+    "test:stories": "node scripts/test-stories.mjs",
+    "test:visual": "playwright test -c visual/playwright.config.ts",
+    "test:visual:container": "podman run --rm --ipc=host -v \"$PWD\":/work:Z -w /work -e CI=1 mcr.microsoft.com/playwright:v1.64.1-noble npx playwright test -c visual/playwright.config.ts"
   },
   "dependencies": {
     "@angular/aria": "22.2.6",
@@ -41,6 +43,7 @@
     "@angular/compiler-cli": "^22.2.5",
     "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.64.1",
     "@storybook/addon-a11y": "10.6.6",
     "@storybook/addon-docs": "10.6.6",
     "@storybook/addon-vitest": "10.6.6",
