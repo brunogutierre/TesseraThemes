@@ -15,11 +15,11 @@
     container-type: size;
   }
 
-  .tt-ambient[data-contained] {
+  .tt-ambient[data-tt-contained] {
     position: absolute;
   }
 
-  .tt-ambient[data-paused] {
+  .tt-ambient[data-tt-paused] {
     --tt-play: paused;
   }
 
