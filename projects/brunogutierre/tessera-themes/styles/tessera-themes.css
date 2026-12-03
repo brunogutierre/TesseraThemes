@@ -4,12 +4,13 @@
  * Every layer of this package is declared after Tessera's, so the themes and their decoration
  * override Tessera, while an app's unlayered CSS still overrides both, without !important.
  */
-@layer tessera-themes.tokens, tessera-themes.themes, tessera-themes.decor;
+@layer tessera-themes.tokens, tessera-themes.themes, tessera-themes.components, tessera-themes.decor;
 
 @import './themes/christmas.css';
 @import './themes/halloween.css';
 @import './themes/easter.css';
 @import './themes/lunar-new-year.css';
+@import './icons.css';
 @import './decor/switches.css';
 @import './decor/christmas.css';
 @import './decor/halloween.css';

@@ -83,7 +83,7 @@ Display size is the CSS size at 1×; the art must stay crisp at 2× and 3×.
 ## Festive icons (`tt-icon`, two-tone illustrated)
 
 24×24 viewBox, displayed at 16–32 px. Unlike the stickers, icons have **meaning** and are named by
-what they show. Same outline and palette. Planned for the `tt-icon` component.
+what they show. Same outline and palette. Shown by the `tt-icon` component (`christmas:<name>`).
 
 | File                   | Description                                                      | Status |
 | ---------------------- | ---------------------------------------------------------------- | ------ |
