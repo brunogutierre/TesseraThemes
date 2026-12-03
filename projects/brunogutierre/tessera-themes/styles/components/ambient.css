@@ -1,0 +1,78 @@
+/*
+ * `tt-ambient`: particles drifting over a page or a section (snow, bats, petals, blossoms).
+ * Pure decoration: hidden in forced colors and print, still under reduced motion, and paused
+ * when its `running` input is false (WCAG 2.2.2 asks apps to offer that control).
+ */
+@layer tessera-themes.decor {
+  .tt-ambient {
+    display: var(--tt-decor-display, block);
+    position: fixed;
+    inset: 0;
+    z-index: var(--tt-ambient-layer, 1);
+    overflow: hidden;
+    pointer-events: none;
+    /* Particles travel in container units, so a contained ambient fills its section. */
+    container-type: size;
+  }
+
+  .tt-ambient[data-contained] {
+    position: absolute;
+  }
+
+  .tt-ambient[data-paused] {
+    --tt-play: paused;
+  }
+
+  .tt-ambient > span {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--x);
+    inline-size: var(--size);
+    block-size: var(--size);
+    opacity: var(--tt-ambient-opacity, 0.75);
+    background: var(--tt-decor-image, var(--_particle, none)) center / contain no-repeat;
+    animation: var(--_motion, tt-ambient-fall) var(--duration) linear var(--delay) infinite;
+    animation-play-state: var(--tt-play, running);
+  }
+
+  [data-tes-theme='christmas'] .tt-ambient {
+    --_particle: url('../art/christmas/snowflake.svg');
+  }
+  [data-tes-theme='halloween'] .tt-ambient {
+    --_particle: url('../art/halloween/bat.svg');
+    --_motion: tt-ambient-rise;
+  }
+  [data-tes-theme='easter'] .tt-ambient {
+    --_particle: url('../art/easter/daisy.svg');
+  }
+  [data-tes-theme='lunar-new-year'] .tt-ambient {
+    --_particle: url('../art/lunar-new-year/plum-blossom.svg');
+  }
+
+  /* From above the top edge to below the bottom one, swaying sideways. */
+  @keyframes tt-ambient-fall {
+    from {
+      translate: 0 -10cqb;
+      rotate: 0deg;
+    }
+    50% {
+      translate: var(--sway) 50cqb;
+    }
+    to {
+      translate: 0 110cqb;
+      rotate: 200deg;
+    }
+  }
+
+  @keyframes tt-ambient-rise {
+    from {
+      translate: 0 110cqb;
+    }
+    50% {
+      translate: var(--sway) 50cqb;
+    }
+    to {
+      translate: 0 -10cqb;
+    }
+  }
+}
