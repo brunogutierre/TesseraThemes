@@ -24,7 +24,7 @@ function storefront(season: string): Story {
     play: async ({ canvas, canvasElement, userEvent }) => {
       const ambient = canvasElement.querySelector('tt-ambient');
       await userEvent.click(canvas.getByRole('switch', { name: 'Seasonal animations' }));
-      await expect(ambient).toHaveAttribute('data-paused');
+      await expect(ambient).toHaveAttribute('data-tt-paused');
       await userEvent.click(canvas.getByRole('button', { name: 'Subscribe' }));
       await expect(canvas.getByText('Enter your email')).toBeVisible();
     },
