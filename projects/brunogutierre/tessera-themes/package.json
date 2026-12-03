@@ -1,15 +1,19 @@
 {
   "name": "@brunogutierre/tessera-themes",
-  "version": "0.0.0",
-  "description": "Seasonal themes for the Tessera Angular design system: festive palettes and decorations for every component.",
+  "version": "0.1.0",
+  "description": "Seasonal themes for the Tessera Angular design system: Christmas, Halloween, Easter and Lunar New Year palettes, decoration for every component, festive icons, seals, garlands and ambient effects.",
   "keywords": [
     "angular",
     "design-system",
     "tessera",
     "themes",
     "theming",
+    "seasonal",
     "christmas",
-    "halloween"
+    "halloween",
+    "easter",
+    "lunar-new-year",
+    "accessibility"
   ],
   "license": "MIT",
   "author": "Bruno Gutierre",
