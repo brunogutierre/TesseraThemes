@@ -1,0 +1,75 @@
+<div class="store">
+  <header class="store-header">
+    <tt-garland />
+    <div class="store-bar">
+      <a class="store-brand" href="#top">{{ copy().brand }}</a>
+      <nav aria-label="Departments">
+        @for (item of copy().nav; track item) {
+          <a tes-button variant="ghost" href="#top">{{ item }}</a>
+        }
+      </nav>
+      <label tes-choice>
+        <input
+          type="checkbox"
+          tes-switch
+          [checked]="animations()"
+          (change)="animations.set(!animations())"
+        />
+        Seasonal animations
+      </label>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="store-hero" aria-labelledby="hero-title">
+      <tt-ambient contained density="low" [running]="animations()" />
+      <div class="store-hero-copy">
+        <h1 id="hero-title">{{ copy().headline }}</h1>
+        <p>{{ copy().lead }}</p>
+        <a tes-button variant="primary" size="lg" href="#products">{{ copy().cta }}</a>
+      </div>
+      <tt-seal class="store-hero-seal">{{ copy().seal }}</tt-seal>
+    </section>
+
+    <section id="products" aria-labelledby="products-title">
+      <h2 id="products-title">This season's favorites</h2>
+      <ul class="store-grid">
+        @for (product of copy().products; track product.name) {
+          <li>
+            <article tes-card class="store-product">
+              @if (product.seal) {
+                <tt-seal class="store-product-seal">{{ product.seal }}</tt-seal>
+              }
+              <tt-icon class="store-product-icon" [name]="product.icon" />
+              <h3>{{ product.name }}</h3>
+              <p>{{ product.detail }}</p>
+              <div class="store-product-buy">
+                <strong>{{ product.price }}</strong>
+                <button tes-button variant="secondary" size="sm" type="button">
+                  <span
+                    >Add<span class="tes-visually-hidden"> {{ product.name }}</span> to cart</span
+                  >
+                </button>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="store-newsletter" aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">Stay in the loop</h2>
+      <p>{{ copy().newsletter }}</p>
+      <form novalidate (submit)="subscribe($event)">
+        <tes-form-field label="Email" [error]="emailError()">
+          <input tes-input type="email" autocomplete="email" [formField]="signup.email" />
+        </tes-form-field>
+        <button tes-button variant="primary" type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="store-footer">
+    <small>{{ copy().brand }} is a fictional shop, built with Tessera and TesseraThemes.</small>
+  </footer>
+</div>

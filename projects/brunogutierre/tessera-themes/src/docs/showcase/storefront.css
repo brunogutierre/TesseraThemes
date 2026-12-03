@@ -1,0 +1,146 @@
+.store {
+  display: grid;
+  gap: var(--tes-space-8);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  color: var(--tes-color-text);
+  font-family: var(--tes-font-sans);
+}
+
+.store main {
+  display: grid;
+  gap: var(--tes-space-8);
+}
+
+.store-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tes-space-4);
+  padding-block: var(--tes-space-3);
+}
+
+.store-brand {
+  margin-inline-end: auto;
+  color: inherit;
+  font-size: var(--tes-text-xl);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.store-bar nav {
+  display: flex;
+  gap: var(--tes-space-1);
+}
+
+.store-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--tes-space-6);
+  padding: var(--tes-space-8) var(--tes-space-7);
+  border: 1px solid var(--tes-color-border);
+  border-radius: var(--tes-radius-lg);
+  background: var(--tes-color-surface);
+}
+
+.store-hero-copy,
+.store-hero-seal {
+  position: relative;
+  z-index: 2;
+}
+
+.store-hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--tes-space-4);
+}
+
+.store-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.store-hero p,
+.store h2 {
+  margin: 0;
+}
+
+.store-hero-seal {
+  --tt-seal-size: 8rem;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--tes-space-5);
+  margin: var(--tes-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-product {
+  position: relative;
+  block-size: 100%;
+}
+
+.store-product h3,
+.store-product p {
+  margin: 0;
+}
+
+.store-product p {
+  color: var(--tes-color-text-muted);
+}
+
+.store-product-icon {
+  --tt-icon-size: 3.5rem;
+}
+
+.store-product-seal {
+  --tt-seal-size: 4rem;
+  position: absolute;
+  inset-block-start: var(--tes-space-3);
+  inset-inline-end: var(--tes-space-3);
+}
+
+.store-product-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tes-space-3);
+  margin-block-start: var(--tes-space-3);
+}
+
+.store-newsletter {
+  display: grid;
+  gap: var(--tes-space-3);
+  max-inline-size: 32rem;
+}
+
+.store-newsletter form {
+  display: flex;
+  align-items: start;
+  gap: var(--tes-space-3);
+}
+
+.store-newsletter tes-form-field {
+  flex: 1;
+}
+
+.store-newsletter button {
+  margin-block-start: 1.75rem;
+}
+
+.store-footer {
+  color: var(--tes-color-text-muted);
+}
+
+@media (max-width: 40rem) {
+  .store-hero {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,7 +2,7 @@
 
 Seasonal themes for [Tessera](https://github.com/brunogutierre/Tessera), the Angular design system: festive palettes and decorations (Christmas and Halloween first) that restyle every Tessera component from the outside, without forking it.
 
-**Storybook:** https://brunogutierre.github.io/TesseraThemes/
+**Storybook:** https://brunogutierre.github.io/TesseraThemes/. Start with the **Showcase** pages: a storefront for a fictional shop in each theme (a Christmas gift shop, a Halloween costume shop, an Easter bakery and a Lunar New Year tea house), with the garland, ambient particles, seals and festive icons.
 
 > **Status:** Christmas, Halloween, Easter and Lunar New Year are complete, including their final SVG artwork.
 
