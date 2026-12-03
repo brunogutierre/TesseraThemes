@@ -27,7 +27,7 @@ import type { TtIconName } from '../icon/icons';
     <span><ng-content /></span>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'tt-seal', '[attr.data-shape]': 'shape()' },
+  host: { class: 'tt-seal', '[attr.data-tt-shape]': 'shape()' },
 })
 export class TtSeal {
   /** `round`: a filled badge. `stamp`: an outlined postmark. */
