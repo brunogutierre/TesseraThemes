@@ -10,6 +10,9 @@
     --tt-night: light-dark(oklch(0.35 0.12 300), oklch(0.62 0.15 300));
     --tt-slime: light-dark(oklch(0.55 0.15 135), oklch(0.82 0.19 130));
     --tt-bone: light-dark(oklch(0.97 0.015 85), oklch(0.93 0.02 85));
+    /* tt-seal: a deep fill with white ink in light mode, a bright fill with dark ink in dark mode. */
+    --tt-seal-fill: light-dark(oklch(0.5 0.15 50), oklch(0.8 0.15 60));
+    --tt-seal-ink: light-dark(oklch(1 0 0), oklch(0.22 0.05 50));
 
     /* Surfaces and text */
     --tes-color-bg: light-dark(oklch(0.96 0.02 75), oklch(0.17 0.035 300));

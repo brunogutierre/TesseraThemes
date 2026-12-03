@@ -12,7 +12,7 @@ import type { TtIconName } from './icons';
  * ```
  *
  * Icons keep their own colors, whatever the active theme. Size: `1.5em`, or `--tt-icon-size`.
- * The drawing comes from `styles/icons.css` (part of `tessera-themes.css`), so final art
+ * The drawing comes from `styles/components/icon.css` (part of `tessera-themes.css`), so final art
  * replaces a file without a code change.
  */
 @Component({

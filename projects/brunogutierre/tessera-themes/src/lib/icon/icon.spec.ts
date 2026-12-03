@@ -63,7 +63,9 @@ describe('TtIcon', () => {
   });
 
   it('has a drawing for every name, and a name for every drawing', async () => {
-    const css = await commands.readFile('projects/brunogutierre/tessera-themes/styles/icons.css');
+    const css = await commands.readFile(
+      'projects/brunogutierre/tessera-themes/styles/components/icon.css',
+    );
     const styled = [...css.matchAll(/data-tt-icon='([a-z-]+:[a-z-]+)'/g)].map((m) => m[1]);
     expect(styled.sort()).toEqual([...ALL_NAMES].sort());
     for (const name of ALL_NAMES) {

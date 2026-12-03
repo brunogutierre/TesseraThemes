@@ -85,6 +85,12 @@ Show a festive icon with `tt-icon`. Its 56 names are typed as `<theme>:<icon>`, 
 <tt-icon name="christmas:snowflake" /> <tt-icon name="halloween:pumpkin" label="Halloween sale" />
 ```
 
+Mark an offer with `tt-seal`, a round badge or an outlined stamp. Its label is real text, colored by the active seasonal theme (`--tt-seal-fill`, `--tt-seal-ink`, tested at 4.5:1 in light and dark) and by Tessera's primary colors in any other theme:
+
+```html
+<tt-seal>-20%</tt-seal> <tt-seal shape="stamp" icon="christmas:gift">Gift ready</tt-seal>
+```
+
 ## Development
 
 ```bash

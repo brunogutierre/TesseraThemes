@@ -10,7 +10,8 @@
 @import './themes/halloween.css';
 @import './themes/easter.css';
 @import './themes/lunar-new-year.css';
-@import './icons.css';
+@import './components/icon.css';
+@import './components/seal.css';
 @import './decor/switches.css';
 @import './decor/christmas.css';
 @import './decor/halloween.css';

@@ -1,0 +1,53 @@
+/*
+ * Seals for `tt-seal`: a short label ("-20%", "New") in a festive badge. The text is real text,
+ * so its contrast is part of each theme's contract: --tt-seal-ink on --tt-seal-fill, and
+ * --tt-seal-fill on the surface for the outlined stamp.
+ */
+@layer tessera-themes.components {
+  .tt-seal {
+    --_fill: var(--tt-seal-fill, var(--tes-color-primary));
+    --_ink: var(--tt-seal-ink, var(--tes-color-on-primary));
+    --_size: var(--tt-seal-size, 5.5rem);
+
+    display: inline-grid;
+    place-content: center;
+    justify-items: center;
+    gap: calc(var(--_size) * 0.03);
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: calc(var(--_size) * 0.1);
+    box-sizing: border-box;
+    border-radius: 50%;
+    rotate: var(--tt-seal-rotate, -8deg);
+    font-family: var(--tes-font-sans);
+    font-size: calc(var(--_size) * 0.16);
+    font-weight: 800;
+    line-height: 1.05;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+  }
+
+  .tt-seal[data-tt-shape='round'] {
+    background: var(--_fill);
+    color: var(--_ink);
+    outline: calc(var(--_size) * 0.025) dashed currentColor;
+    outline-offset: calc(var(--_size) * -0.07);
+  }
+
+  .tt-seal[data-tt-shape='stamp'] {
+    color: var(--_fill);
+    border: calc(var(--_size) * 0.05) double currentColor;
+  }
+
+  .tt-seal > .tt-icon {
+    --tt-icon-size: calc(var(--_size) * 0.26);
+  }
+
+  @media (forced-colors: active) {
+    .tt-seal[data-tt-shape='round'] {
+      border: 2px solid CanvasText;
+    }
+  }
+}
