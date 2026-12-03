@@ -30,6 +30,7 @@ describe('cascade layers', () => {
       expect.arrayContaining([
         'tessera-themes.tokens',
         'tessera-themes.themes',
+        'tessera-themes.components',
         'tessera-themes.decor',
       ]),
     );

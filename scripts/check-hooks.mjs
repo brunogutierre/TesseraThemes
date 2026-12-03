@@ -30,8 +30,11 @@ const used = {
   part: all(css, /data-tes-part\s*[~|^$*]?=\s*['"]?([a-z-]+)/g),
   token: all(css, /(--tes-[a-z0-9-]+)/g),
   attribute: new Set(
+    // This package's own attributes start with data-tt-.
     [...all(css, /\[(data-[a-z-]+)/g)].filter(
-      (a) => !['data-tes-theme', 'data-tes-mode', 'data-tes-part', 'data-tt-decor'].includes(a),
+      (a) =>
+        !['data-tes-theme', 'data-tes-mode', 'data-tes-part'].includes(a) &&
+        !a.startsWith('data-tt-'),
     ),
   ),
 };

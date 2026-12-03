@@ -9,6 +9,9 @@
  *   `var(--tt-decor-image, …)`, so forced colors, print and ttDecor="none" remove it.
  * - A rule that starts an animation must let reduced motion pause it:
  *   `animation-play-state: var(--tt-play, …)`.
+ *
+ * The `tessera-themes.components` layer is exempt: `tt-*` components draw content with meaning
+ * (an icon with a label), which must stay visible in forced colors and print.
  */
 export function decorViolations(rules: CSSRuleList, layer = ''): string[] {
   return [...rules].flatMap((rule) => {
@@ -19,6 +22,7 @@ export function decorViolations(rules: CSSRuleList, layer = ''): string[] {
       return decorViolations(rule.cssRules, layer);
     }
     if (!(rule instanceof CSSStyleRule) || !layer.startsWith('tessera-themes')) return [];
+    if (layer === 'tessera-themes.components') return [];
     return styleViolations(rule);
   });
 }
