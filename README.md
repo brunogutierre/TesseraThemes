@@ -119,6 +119,10 @@ npm run test:stories -- enterprise-dark   # one combination
 npm run build-storybook && npm run test:visual:container   # 73 screenshots in the Playwright image
 ```
 
+## Releases
+
+Versions follow SemVer and are listed in [CHANGELOG.md](CHANGELOG.md). Publishing a GitHub Release `vX.Y.Z` runs `.github/workflows/publish.yml`: it checks that the tag matches the package version, runs lint, the hooks check, tests and package checks, and publishes to npm with provenance through npm Trusted Publishing (OIDC, no token).
+
 ## License
 
 [MIT](LICENSE)
