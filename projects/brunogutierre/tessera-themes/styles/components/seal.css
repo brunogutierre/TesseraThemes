@@ -29,14 +29,14 @@
     vertical-align: middle;
   }
 
-  .tt-seal[data-shape='round'] {
+  .tt-seal[data-tt-shape='round'] {
     background: var(--_fill);
     color: var(--_ink);
     outline: calc(var(--_size) * 0.025) dashed currentColor;
     outline-offset: calc(var(--_size) * -0.07);
   }
 
-  .tt-seal[data-shape='stamp'] {
+  .tt-seal[data-tt-shape='stamp'] {
     color: var(--_fill);
     border: calc(var(--_size) * 0.05) double currentColor;
   }
@@ -46,7 +46,7 @@
   }
 
   @media (forced-colors: active) {
-    .tt-seal[data-shape='round'] {
+    .tt-seal[data-tt-shape='round'] {
       border: 2px solid CanvasText;
     }
   }

@@ -62,8 +62,8 @@ export function particles(count: number): TtParticle[] {
   host: {
     class: 'tt-ambient',
     'aria-hidden': 'true',
-    '[attr.data-paused]': 'running() ? null : ""',
-    '[attr.data-contained]': 'contained() ? "" : null',
+    '[attr.data-tt-paused]': 'running() ? null : ""',
+    '[attr.data-tt-contained]': 'contained() ? "" : null',
   },
 })
 export class TtAmbient {
