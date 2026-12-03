@@ -19,7 +19,7 @@
     box-sizing: border-box;
     border-radius: 50%;
     rotate: var(--tt-seal-rotate, -8deg);
-    font-family: var(--tes-font-family);
+    font-family: var(--tes-font-sans);
     font-size: calc(var(--_size) * 0.16);
     font-weight: 800;
     line-height: 1.05;
