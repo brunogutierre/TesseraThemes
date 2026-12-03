@@ -8,3 +8,4 @@ export type { TtDecorName, TtDecorRegistry } from './lib/decor/decor';
 export { TtIcon } from './lib/icon/icon';
 export { TT_ICONS } from './lib/icon/icons';
 export type { TtIconName } from './lib/icon/icons';
+export { TtSeal } from './lib/seal/seal';

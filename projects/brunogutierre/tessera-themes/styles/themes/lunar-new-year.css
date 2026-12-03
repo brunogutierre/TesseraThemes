@@ -11,6 +11,9 @@
     --tt-gold: light-dark(oklch(0.6 0.13 75), oklch(0.84 0.14 85));
     --tt-jade: light-dark(oklch(0.55 0.1 170), oklch(0.78 0.11 170));
     --tt-plum: light-dark(oklch(0.62 0.14 355), oklch(0.8 0.1 355));
+    /* tt-seal: a deep fill with white ink in light mode, a bright fill with dark ink in dark mode. */
+    --tt-seal-fill: light-dark(oklch(0.48 0.18 30), oklch(0.84 0.14 85));
+    --tt-seal-ink: light-dark(oklch(1 0 0), oklch(0.25 0.06 60));
 
     /* Surfaces and text */
     --tes-color-bg: light-dark(oklch(0.965 0.02 80), oklch(0.18 0.035 25));

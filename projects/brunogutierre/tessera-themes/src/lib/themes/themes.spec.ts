@@ -3,6 +3,13 @@ import { loadStyles } from '../../test-utils/styles';
 import { contrastFailures, themeScope, tokenSetDifferences } from '../../test-utils/theme';
 
 /** Pairs each theme adds to Tessera's contract, between its own festive tokens. */
+/** Every theme: seal text on its fill, and the outlined stamp's text on the surface. */
+const SEAL_PAIRS = [
+  { foreground: '--tt-seal-ink', background: '--tt-seal-fill', minRatio: 4.5 },
+  { foreground: '--tt-seal-fill', background: '--tes-color-surface', minRatio: 4.5 },
+  { foreground: '--tt-seal-fill', background: '--tes-color-bg', minRatio: 4.5 },
+];
+
 const FESTIVE_PAIRS = {
   // The candy-cane bar must stand out from the empty track.
   christmas: [{ foreground: '--tt-berry', background: '--tes-color-surface', minRatio: 3 }],
@@ -37,6 +44,8 @@ describe.each(TT_THEMES)('%s theme', (theme) => {
   });
 
   it.each(['light', 'dark'] as const)('meets every contrast pair in %s mode', (mode) => {
-    expect(contrastFailures(themeScope(theme, mode), FESTIVE_PAIRS[theme])).toEqual([]);
+    expect(
+      contrastFailures(themeScope(theme, mode), [...FESTIVE_PAIRS[theme], ...SEAL_PAIRS]),
+    ).toEqual([]);
   });
 });
