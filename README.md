@@ -12,17 +12,17 @@ Show how a design system is extended by a separate package: new themes registere
 
 ## Stack
 
-| Area            | Choice                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| Base            | [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) 0.2+ (peer dependency) |
-| Framework       | Angular 22 (standalone, signals, OnPush)                                                                |
-| Styling         | Plain CSS: custom properties, `light-dark()`, cascade layers, SVG masks                                 |
-| Packaging       | ng-packagr (Angular Package Format), single entry point plus `styles/*`                                 |
-| Documentation   | Storybook 10 (`@storybook/angular-vite`), deployed to GitHub Pages                                      |
-| Story tests     | `@storybook/addon-vitest` + `@storybook/addon-a11y` (axe, WCAG 2.2 AA), one run per theme and mode      |
-| Unit tests      | Vitest via `@angular/build:unit-test`, browser mode in headless Chromium                                |
-| Lint and format | angular-eslint (type-checked rules), Prettier                                                           |
-| Package checks  | publint, `@arethetypeswrong/cli`, `npm pack --dry-run`                                                  |
+| Area            | Choice                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| Base            | [`@brunogutierre/tessera`](https://www.npmjs.com/package/@brunogutierre/tessera) 0.2 or 0.3 (peer dependency) |
+| Framework       | Angular 22 (standalone, signals, OnPush)                                                                      |
+| Styling         | Plain CSS: custom properties, `light-dark()`, cascade layers, SVG masks                                       |
+| Packaging       | ng-packagr (Angular Package Format), single entry point plus `styles/*`                                       |
+| Documentation   | Storybook 10 (`@storybook/angular-vite`), deployed to GitHub Pages                                            |
+| Story tests     | `@storybook/addon-vitest` + `@storybook/addon-a11y` (axe, WCAG 2.2 AA), one run per theme and mode            |
+| Unit tests      | Vitest via `@angular/build:unit-test`, browser mode in headless Chromium                                      |
+| Lint and format | angular-eslint (type-checked rules), Prettier                                                                 |
+| Package checks  | publint, `@arethetypeswrong/cli`, `npm pack --dry-run`                                                        |
 
 ## Architecture
 

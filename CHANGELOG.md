@@ -4,9 +4,9 @@ All notable changes to `@brunogutierre/tessera-themes` are documented here. The 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-03
+## [0.1.0] - 2026-12-15
 
-First release. Requires `@brunogutierre/tessera` 0.2 or later.
+First release. Works with `@brunogutierre/tessera` 0.2 and 0.3.
 
 ### Added
 
